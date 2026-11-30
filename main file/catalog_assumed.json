@@ -1,0 +1,80 @@
+{
+ "programming": [
+  "prog_basics",
+  "prog_oop",
+  "prog_advanced"
+ ],
+ "dsa": [
+  "dsa_basics",
+  "dsa_intermediate",
+  "dsa_advanced"
+ ],
+ "web_basics": [
+  "web_html_css",
+  "web_js",
+  "web_responsive"
+ ],
+ "fullstack": [
+  "fs_frontend_fw",
+  "fs_backend_api",
+  "fs_deploy"
+ ],
+ "sql": [
+  "sql_basics",
+  "sql_joins",
+  "sql_advanced"
+ ],
+ "git": [
+  "git_basics",
+  "git_branching",
+  "git_collab"
+ ],
+ "statistics": [
+  "stats_basics",
+  "stats_inference",
+  "stats_advanced"
+ ],
+ "ml_basics": [
+  "ml_intro",
+  "ml_models",
+  "ml_deploy"
+ ],
+ "system_design": [
+  "sd_basics",
+  "sd_scalable",
+  "sd_case_studies"
+ ],
+ "cloud": [
+  "cloud_basics",
+  "cloud_services",
+  "cloud_cicd"
+ ],
+ "aptitude": [
+  "apt_quant",
+  "apt_logical",
+  "apt_mock_tests"
+ ],
+ "communication": [
+  "comm_basics",
+  "comm_gd",
+  "comm_hr_interview"
+ ],
+ "projects": [
+  "proj_mini",
+  "proj_major",
+  "proj_portfolio"
+ ],
+ "extracurricular": [
+  "extra_clubs",
+  "extra_hackathon",
+  "extra_opensource"
+ ],
+ "placement": [
+  "resume_ats",
+  "linkedin_github",
+  "mock_interview",
+  "company_research",
+  "coding_contests",
+  "internship_search"
+ ]
+}

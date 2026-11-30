@@ -19,7 +19,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 
 from catalog import COURSES, GOALS, SKILLS
-from rules import (MIL_IDS, ROLE_KEYS, count_violations, featurize, finalize,
+from rules import (MIL_IDS, ROLE_KEYS, count_violations, feature_names, featurize, finalize,
                    normalize_profile, rule_select)
 
 ROOT = Path(__file__).resolve().parent
@@ -112,7 +112,7 @@ def load_real_rows(path: Path):
             weights.append(weight)
 
     if not rows_x:
-        return [], np.zeros((0, 0)), np.zeros((0, len(MIL_IDS)), dtype=int), np.zeros(0)
+        return [], np.zeros((0, len(feature_names()))), np.zeros((0, len(MIL_IDS)), dtype=int), np.zeros(0)
     return profiles, np.array(rows_x), np.array(rows_y), np.array(weights, dtype=float)
 
 
@@ -162,10 +162,17 @@ def train(n_synthetic=8000, real_path: Path | None = None, seed=1):
         real_path = REAL_DATA_DEFAULT
     rp, rX, rY, rW = load_real_rows(real_path)
     if len(rX):
-        profiles = profiles + rp
-        X = np.vstack([X, rX])
-        Y = np.vstack([Y, rY])
-        weights = np.concatenate([weights, rW])
+        if len(X) == 0:
+            # Use real data shape when synthetic is empty
+            X = rX
+            Y = rY
+            weights = rW
+            profiles = rp
+        else:
+            profiles = profiles + rp
+            X = np.vstack([X, rX])
+            Y = np.vstack([Y, rY])
+            weights = np.concatenate([weights, rW])
 
     idx = np.arange(len(X))
     tr, te = train_test_split(idx, test_size=0.2, random_state=seed)

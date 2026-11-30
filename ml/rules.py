@@ -110,26 +110,25 @@ def rule_select(p):
     if ml <= 18:
         sel.add("resume_ats")
     if 6 <= ml <= 24:
-        sel.add("internship")
+        sel.add("linkedin_github")
     if r >= 50 or ml <= 8:
-        sel.add("mock_interviews")
+        sel.add("mock_interview")
     if ml <= 8 and r >= 40 and goal != "higher_studies":
-        sel.add("placement_applications")
+        sel.add("company_research")
     if goal == "higher_studies":
         sel.add("higher_studies_prep")
 
     # Career steps carried over from the TypeScript journey templates
     if ml >= 3:
-        sel.add("academic_plan")
-        sel.add("habits_basics")
+        sel.add("coding_contests")
     if ml >= 6 and p["skills"]["programming"] < 3:
-        sel.add("cert_intro")
+        sel.add("proj_mini")
     if req.get("programming", 0) >= 2 and p["skills"]["programming"] >= 1:
-        sel.add("testing_basics")
-    if role in ("web_dev", "sde") and req.get("web_basics", 0) >= 2:
-        sel.add("web_security")
+        sel.add("git_basics")
+    if role in ("web_developer", "sde") and req.get("web_basics", 0) >= 2:
+        sel.add("web_js")
     if ml <= 18 and req.get("projects", 0) >= 2:
-        sel.add("portfolio_polish")
+        sel.add("proj_major")
 
     return sel
 

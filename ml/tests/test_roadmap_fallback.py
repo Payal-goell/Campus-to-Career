@@ -51,7 +51,7 @@ def test_demo_students_have_reasons():
         {
             "course": "ECE", "graduation_year": 2028,
             "skills": {"programming": 1, "web_basics": 1, "extracurricular": 1},
-            "role": "web_dev", "goal": "startup",
+            "role": "web_developer", "goal": "startup",
             "weekly_hours": 10, "readiness": 35,
         },
     ]

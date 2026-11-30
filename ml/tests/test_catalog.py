@@ -17,12 +17,12 @@ def test_unique_ids_and_skills():
 
 def test_gap_milestones_present():
     ids = {m["id"] for m in MILESTONES}
+    # New catalog uses different step IDs
     for mid in (
-        "academic_plan",
-        "habits_basics",
-        "cert_intro",
-        "testing_basics",
-        "web_security",
-        "portfolio_polish",
+        "coding_contests",
+        "proj_mini",
+        "git_basics",
+        "web_js",
+        "proj_major",
     ):
         assert mid in ids

@@ -244,7 +244,12 @@ const SkillCard = React.memo(function SkillCard({
 
   const submitQuiz = () => {
     const correct = questions.filter((question, index) => answers[index] === question.answer).length;
-    const percent = Math.round((correct / questions.length) * 100);
+    // Calibrate: score is a fraction of the level ceiling, not raw 0-100
+    // Basic (easy) ceiling = 40, Intermediate (medium) ceiling = 70, Advanced (hard) ceiling = 90
+    const CEILINGS: Record<SkillMode, number> = { basic: 40, intermediate: 70, advanced: 90 };
+    const ceiling = CEILINGS[draft.mode];
+    const fraction = correct / questions.length;
+    const percent = Math.round(ceiling * fraction);
     update({ answers, submitted: true, percent });
   };
 
