@@ -1,11 +1,39 @@
 {
-  "levels": { "0": "none", "1": "basic", "2": "good", "3": "strong" },
-  "courses": ["CSE", "IT", "ECE", "EE", "ME", "OTHER"],
-  "goals": ["product_company", "service_company", "startup", "higher_studies"],
+  "levels": {
+    "0": "none",
+    "1": "basic",
+    "2": "good",
+    "3": "strong"
+  },
+  "courses": [
+    "CSE",
+    "IT",
+    "ECE",
+    "EE",
+    "ME",
+    "OTHER"
+  ],
+  "goals": [
+    "product_company",
+    "service_company",
+    "startup",
+    "higher_studies"
+  ],
   "skills": [
-    "programming", "dsa", "web_basics", "fullstack", "sql", "git",
-    "statistics", "ml_basics", "system_design", "cloud", "aptitude",
-    "communication", "projects", "extracurricular"
+    "programming",
+    "dsa",
+    "web_basics",
+    "fullstack",
+    "sql",
+    "git",
+    "statistics",
+    "ml_basics",
+    "system_design",
+    "cloud",
+    "aptitude",
+    "communication",
+    "projects",
+    "extracurricular"
   ],
   "skill_labels": {
     "programming": "programming",
@@ -27,99 +55,670 @@
     "sde": {
       "label": "Software Engineer (SDE)",
       "required": {
-        "programming": 3, "dsa": 3, "web_basics": 0, "fullstack": 0, "sql": 1, "git": 2,
-        "statistics": 0, "ml_basics": 0, "system_design": 2, "cloud": 1, "aptitude": 2,
-        "communication": 2, "projects": 2, "extracurricular": 1
+        "programming": 3,
+        "dsa": 3,
+        "web_basics": 0,
+        "fullstack": 0,
+        "sql": 1,
+        "git": 2,
+        "statistics": 0,
+        "ml_basics": 0,
+        "system_design": 2,
+        "cloud": 1,
+        "aptitude": 2,
+        "communication": 2,
+        "projects": 2,
+        "extracurricular": 1
       }
     },
     "web_developer": {
       "label": "Web Developer",
       "required": {
-        "programming": 2, "dsa": 2, "web_basics": 3, "fullstack": 3, "sql": 2, "git": 2,
-        "statistics": 0, "ml_basics": 0, "system_design": 0, "cloud": 1, "aptitude": 1,
-        "communication": 2, "projects": 2, "extracurricular": 1
+        "programming": 2,
+        "dsa": 2,
+        "web_basics": 3,
+        "fullstack": 3,
+        "sql": 2,
+        "git": 2,
+        "statistics": 0,
+        "ml_basics": 0,
+        "system_design": 0,
+        "cloud": 1,
+        "aptitude": 1,
+        "communication": 2,
+        "projects": 2,
+        "extracurricular": 1
       }
     },
     "data_analyst": {
       "label": "Data Analyst",
       "required": {
-        "programming": 2, "dsa": 1, "web_basics": 0, "fullstack": 0, "sql": 3, "git": 1,
-        "statistics": 3, "ml_basics": 1, "system_design": 0, "cloud": 0, "aptitude": 2,
-        "communication": 3, "projects": 2, "extracurricular": 1
+        "programming": 2,
+        "dsa": 1,
+        "web_basics": 0,
+        "fullstack": 0,
+        "sql": 3,
+        "git": 1,
+        "statistics": 3,
+        "ml_basics": 1,
+        "system_design": 0,
+        "cloud": 0,
+        "aptitude": 2,
+        "communication": 3,
+        "projects": 2,
+        "extracurricular": 1
       }
     },
     "ml_engineer": {
       "label": "ML Engineer",
       "required": {
-        "programming": 3, "dsa": 2, "web_basics": 0, "fullstack": 0, "sql": 2, "git": 2,
-        "statistics": 3, "ml_basics": 3, "system_design": 0, "cloud": 1, "aptitude": 2,
-        "communication": 2, "projects": 2, "extracurricular": 1
+        "programming": 3,
+        "dsa": 2,
+        "web_basics": 0,
+        "fullstack": 0,
+        "sql": 2,
+        "git": 2,
+        "statistics": 3,
+        "ml_basics": 3,
+        "system_design": 0,
+        "cloud": 1,
+        "aptitude": 2,
+        "communication": 2,
+        "projects": 2,
+        "extracurricular": 1
       }
     },
     "cloud_devops": {
       "label": "Cloud / DevOps Engineer",
       "required": {
-        "programming": 2, "dsa": 1, "web_basics": 0, "fullstack": 0, "sql": 1, "git": 3,
-        "statistics": 0, "ml_basics": 0, "system_design": 1, "cloud": 3, "aptitude": 1,
-        "communication": 2, "projects": 2, "extracurricular": 1
+        "programming": 2,
+        "dsa": 1,
+        "web_basics": 0,
+        "fullstack": 0,
+        "sql": 1,
+        "git": 3,
+        "statistics": 0,
+        "ml_basics": 0,
+        "system_design": 1,
+        "cloud": 3,
+        "aptitude": 1,
+        "communication": 2,
+        "projects": 2,
+        "extracurricular": 1
       }
     }
   },
   "goal_adjust": {
-    "product_company": { "dsa": 1, "system_design": 1 },
-    "service_company": { "aptitude": 1, "dsa": -1 },
-    "startup": { "fullstack": 1, "projects": 1, "extracurricular": 1 },
-    "higher_studies": { "aptitude": 1, "statistics": 1, "dsa": -1 }
+    "product_company": {
+      "dsa": 1,
+      "system_design": 1
+    },
+    "service_company": {
+      "aptitude": 1,
+      "dsa": -1
+    },
+    "startup": {
+      "fullstack": 1,
+      "projects": 1,
+      "extracurricular": 1
+    },
+    "higher_studies": {
+      "aptitude": 1,
+      "statistics": 1,
+      "dsa": -1
+    }
   },
   "milestones": [
-    { "id": "prog_basics", "title": "Learn programming basics (Python or C++)", "skill": "programming", "to_level": 1, "prereqs": [], "hours": 40, "why": "Every technical role starts here: variables, loops, functions." },
-    { "id": "prog_oop", "title": "Programming: OOP, files, libraries, debugging", "skill": "programming", "to_level": 2, "prereqs": ["prog_basics"], "hours": 60, "why": "You need to write real programs, not just small exercises." },
-    { "id": "prog_advanced", "title": "Programming: clean code, testing, one language in depth", "skill": "programming", "to_level": 3, "prereqs": ["prog_oop"], "hours": 60, "why": "Interviews and jobs expect strong command of one language." },
-    { "id": "dsa_basics", "title": "DSA basics: arrays, strings, recursion, complexity", "skill": "dsa", "to_level": 1, "prereqs": ["prog_basics"], "hours": 50, "why": "Problem-solving is the base of every coding round." },
-    { "id": "dsa_intermediate", "title": "DSA: stacks, trees, graphs, sorting - solve 100+ problems", "skill": "dsa", "to_level": 2, "prereqs": ["dsa_basics", "prog_oop"], "hours": 100, "why": "Most companies test these topics in online assessments." },
-    { "id": "dsa_advanced", "title": "DSA: dynamic programming, hard problems, contests", "skill": "dsa", "to_level": 3, "prereqs": ["dsa_intermediate"], "hours": 120, "why": "Product companies ask medium-to-hard problems." },
-    { "id": "web_html_css", "title": "HTML and CSS: build 3 static pages", "skill": "web_basics", "to_level": 1, "prereqs": [], "hours": 30, "why": "The foundation of anything shown in a browser." },
-    { "id": "web_js", "title": "JavaScript and DOM: build interactive pages", "skill": "web_basics", "to_level": 2, "prereqs": ["web_html_css", "prog_basics"], "hours": 40, "why": "Makes your pages dynamic; required before any framework." },
-    { "id": "web_responsive", "title": "Responsive web design and modern layout techniques", "skill": "web_basics", "to_level": 3, "prereqs": ["web_js"], "hours": 50, "why": "Modern web apps need mobile-friendly designs." },
-    { "id": "fs_frontend_fw", "title": "Frontend framework: React or Vue component-based development", "skill": "fullstack", "to_level": 1, "prereqs": ["web_js"], "hours": 45, "why": "Your app needs a modern frontend framework." },
-    { "id": "fs_backend_api", "title": "Backend API: Node.js/Express or Flask REST APIs", "skill": "fullstack", "to_level": 2, "prereqs": ["fs_frontend_fw", "sql_basics"], "hours": 60, "why": "Real apps need server-side logic and data handling." },
-    { "id": "fs_deploy", "title": "Full-stack deployment: containerize and deploy your app", "skill": "fullstack", "to_level": 3, "prereqs": ["fs_backend_api", "git_branching"], "hours": 40, "why": "A live deployment is far stronger than code on a laptop." },
-    { "id": "sql_basics", "title": "SQL basics: SELECT, WHERE, GROUP BY", "skill": "sql", "to_level": 1, "prereqs": [], "hours": 25, "why": "Almost every role uses databases." },
-    { "id": "sql_joins", "title": "SQL: joins, subqueries, window functions", "skill": "sql", "to_level": 2, "prereqs": ["sql_basics"], "hours": 35, "why": "Joins are asked in most interviews." },
-    { "id": "sql_advanced", "title": "SQL: query optimization and real datasets", "skill": "sql", "to_level": 3, "prereqs": ["sql_joins"], "hours": 40, "why": "Needed for analyst and data-heavy roles." },
-    { "id": "git_basics", "title": "Git and GitHub basics: commit, push, branch", "skill": "git", "to_level": 1, "prereqs": [], "hours": 10, "why": "Every team uses version control." },
-    { "id": "git_branching", "title": "Git: branching strategies, pull requests, merge conflicts", "skill": "git", "to_level": 2, "prereqs": ["git_basics"], "hours": 15, "why": "Team collaboration requires proper Git workflows." },
-    { "id": "git_collab", "title": "Git workflows and CI/CD integration (GitHub Actions)", "skill": "git", "to_level": 3, "prereqs": ["git_branching"], "hours": 25, "why": "Core skill for DevOps roles." },
-    { "id": "stats_basics", "title": "Statistics basics: mean, variance, probability", "skill": "statistics", "to_level": 1, "prereqs": [], "hours": 40, "why": "The language of data and ML." },
-    { "id": "stats_inference", "title": "Statistics: distributions, hypothesis tests", "skill": "statistics", "to_level": 2, "prereqs": ["stats_basics"], "hours": 50, "why": "Needed to draw correct conclusions from data." },
-    { "id": "stats_advanced", "title": "Applied statistics and A/B testing on real data", "skill": "statistics", "to_level": 3, "prereqs": ["stats_inference"], "hours": 50, "why": "Analyst roles are judged on this." },
-    { "id": "ml_intro", "title": "Machine learning intro: regression, classification", "skill": "ml_basics", "to_level": 1, "prereqs": ["prog_oop", "stats_basics"], "hours": 50, "why": "First step into ML." },
-    { "id": "ml_models", "title": "ML models: trees, SVM, evaluation, scikit-learn", "skill": "ml_basics", "to_level": 2, "prereqs": ["ml_intro"], "hours": 70, "why": "You must be able to train and evaluate models." },
-    { "id": "ml_deploy", "title": "End-to-end ML project: data to deployed model", "skill": "ml_basics", "to_level": 3, "prereqs": ["ml_models", "stats_inference"], "hours": 80, "why": "ML jobs value complete projects over theory." },
-    { "id": "sd_basics", "title": "System design basics: client-server, databases, APIs", "skill": "system_design", "to_level": 1, "prereqs": ["prog_oop", "sql_basics"], "hours": 40, "why": "You need the vocabulary before the case studies." },
-    { "id": "sd_scalable", "title": "System design: caching, load balancing, scaling", "skill": "system_design", "to_level": 2, "prereqs": ["sd_basics", "dsa_intermediate"], "hours": 60, "why": "Asked in interviews for experienced candidates." },
-    { "id": "sd_case_studies", "title": "System design case studies (URL shortener, chat app)", "skill": "system_design", "to_level": 3, "prereqs": ["sd_scalable"], "hours": 60, "why": "Product-company interviews include design rounds." },
-    { "id": "cloud_basics", "title": "Cloud basics: compute, storage, networking", "skill": "cloud", "to_level": 1, "prereqs": ["prog_basics"], "hours": 30, "why": "Most software now runs on the cloud." },
-    { "id": "cloud_services", "title": "Cloud services: AWS/Azure/GCP core services", "skill": "cloud", "to_level": 2, "prereqs": ["cloud_basics"], "hours": 50, "why": "Deep dive into major cloud provider services." },
-    { "id": "cloud_cicd", "title": "Docker, Kubernetes and CI/CD for deployment", "skill": "cloud", "to_level": 3, "prereqs": ["cloud_services", "git_collab"], "hours": 60, "why": "Core daily tools for DevOps roles." },
-    { "id": "apt_quant", "title": "Aptitude basics: percentages, ratios, time and work", "skill": "aptitude", "to_level": 1, "prereqs": [], "hours": 30, "why": "First round of most campus drives." },
-    { "id": "apt_logical", "title": "Aptitude + logical reasoning practice sets", "skill": "aptitude", "to_level": 2, "prereqs": ["apt_quant"], "hours": 50, "why": "Speed and accuracy decide cut-offs." },
-    { "id": "apt_mock_tests", "title": "Full-length aptitude mock tests", "skill": "aptitude", "to_level": 3, "prereqs": ["apt_logical"], "hours": 40, "why": "Builds exam stamina and time management." },
-    { "id": "comm_basics", "title": "Communication basics: speaking and email writing", "skill": "communication", "to_level": 1, "prereqs": [], "hours": 20, "why": "You will explain your work to others every day." },
-    { "id": "comm_gd", "title": "Group discussion and presentation skills", "skill": "communication", "to_level": 2, "prereqs": ["comm_basics"], "hours": 30, "why": "Many campus drives have GD rounds." },
-    { "id": "comm_hr_interview", "title": "HR interview practice and behavioral questions", "skill": "communication", "to_level": 3, "prereqs": ["comm_gd"], "hours": 30, "why": "Confident presentation in HR rounds sets you apart." },
-    { "id": "proj_mini", "title": "Build one mini project and put it on GitHub", "skill": "projects", "to_level": 1, "prereqs": ["prog_basics"], "hours": 40, "why": "Proof that you can build things." },
-    { "id": "proj_major", "title": "Build a major project with real users or real data", "skill": "projects", "to_level": 2, "prereqs": ["proj_mini", "prog_oop"], "hours": 80, "why": "Recruiters ask about projects in almost every interview." },
-    { "id": "proj_portfolio", "title": "Build a portfolio project with live demo and comprehensive documentation", "skill": "projects", "to_level": 3, "prereqs": ["proj_major", "git_collab"], "hours": 120, "why": "A polished flagship project can carry your resume." },
-    { "id": "extra_clubs", "title": "Join a technical club or committee", "skill": "extracurricular", "to_level": 1, "prereqs": [], "hours": 10, "why": "Peers, mentors and early exposure." },
-    { "id": "extra_hackathon", "title": "Take part in a hackathon", "skill": "extracurricular", "to_level": 2, "prereqs": ["extra_clubs"], "hours": 30, "why": "Teamwork under pressure, plus a story for interviews." },
-    { "id": "extra_opensource", "title": "Contribute to open-source projects", "skill": "extracurricular", "to_level": 3, "prereqs": ["extra_hackathon"], "hours": 30, "why": "Shows leadership and community involvement." },
-    { "id": "resume_ats", "title": "Build an ATS-friendly resume and LinkedIn profile", "skill": null, "to_level": null, "prereqs": [], "hours": 15, "why": "Your resume decides if you even get a first call.", "stage": 3 },
-    { "id": "linkedin_github", "title": "Optimize LinkedIn and GitHub profiles for recruiters", "skill": null, "to_level": null, "prereqs": ["resume_ats"], "hours": 10, "why": "Recruiters check your online presence before interviews.", "stage": 3 },
-    { "id": "mock_interview", "title": "Give mock technical and HR interviews", "skill": null, "to_level": null, "prereqs": ["resume_ats"], "hours": 40, "why": "Practice under real conditions before the real thing.", "stage": 4 },
-    { "id": "company_research", "title": "Research companies and understand their culture and requirements", "skill": null, "to_level": null, "prereqs": ["linkedin_github"], "hours": 20, "why": "Know where you're applying and why you want to join.", "stage": 4 },
-    { "id": "coding_contests", "title": "Participate in coding contests (LeetCode, Codeforces)", "skill": null, "to_level": null, "prereqs": ["dsa_intermediate"], "hours": 30, "why": "Contest performance demonstrates problem-solving skills.", "stage": 4 },
-    { "id": "internship_search", "title": "Apply for summer internships", "skill": null, "to_level": null, "prereqs": ["resume_ats", "proj_major"], "hours": 40, "why": "Internships are the strongest route to full-time offers.", "stage": 4 },
-    { "id": "higher_studies_prep", "title": "Prepare for higher-studies exams (GATE/GRE) and applications", "skill": null, "to_level": null, "prereqs": [], "hours": 100, "why": "Your goal is higher studies, so exam preparation starts early.", "stage": 4 }
+    {
+      "id": "prog_basics",
+      "title": "Learn programming basics (Python or C++)",
+      "skill": "programming",
+      "to_level": 1,
+      "prereqs": [],
+      "hours": 40,
+      "why": "Every technical role starts here: variables, loops, functions."
+    },
+    {
+      "id": "prog_oop",
+      "title": "Programming: OOP, files, libraries, debugging",
+      "skill": "programming",
+      "to_level": 2,
+      "prereqs": [
+        "prog_basics"
+      ],
+      "hours": 60,
+      "why": "You need to write real programs, not just small exercises."
+    },
+    {
+      "id": "prog_advanced",
+      "title": "Programming: clean code, testing, one language in depth",
+      "skill": "programming",
+      "to_level": 3,
+      "prereqs": [
+        "prog_oop"
+      ],
+      "hours": 60,
+      "why": "Interviews and jobs expect strong command of one language."
+    },
+    {
+      "id": "dsa_basics",
+      "title": "DSA basics: arrays, strings, recursion, complexity",
+      "skill": "dsa",
+      "to_level": 1,
+      "prereqs": [
+        "prog_basics"
+      ],
+      "hours": 50,
+      "why": "Problem-solving is the base of every coding round."
+    },
+    {
+      "id": "dsa_intermediate",
+      "title": "DSA: stacks, trees, graphs, sorting - solve 100+ problems",
+      "skill": "dsa",
+      "to_level": 2,
+      "prereqs": [
+        "dsa_basics",
+        "prog_oop"
+      ],
+      "hours": 100,
+      "why": "Most companies test these topics in online assessments."
+    },
+    {
+      "id": "dsa_advanced",
+      "title": "DSA: dynamic programming, hard problems, contests",
+      "skill": "dsa",
+      "to_level": 3,
+      "prereqs": [
+        "dsa_intermediate"
+      ],
+      "hours": 120,
+      "why": "Product companies ask medium-to-hard problems."
+    },
+    {
+      "id": "web_html_css",
+      "title": "HTML and CSS: build 3 static pages",
+      "skill": "web_basics",
+      "to_level": 1,
+      "prereqs": [],
+      "hours": 30,
+      "why": "The foundation of anything shown in a browser."
+    },
+    {
+      "id": "web_js",
+      "title": "JavaScript and DOM: build interactive pages",
+      "skill": "web_basics",
+      "to_level": 2,
+      "prereqs": [
+        "web_html_css",
+        "prog_basics"
+      ],
+      "hours": 40,
+      "why": "Makes your pages dynamic; required before any framework."
+    },
+    {
+      "id": "web_responsive",
+      "title": "Responsive web design and modern layout techniques",
+      "skill": "web_basics",
+      "to_level": 3,
+      "prereqs": [
+        "web_js"
+      ],
+      "hours": 50,
+      "why": "Modern web apps need mobile-friendly designs."
+    },
+    {
+      "id": "fs_frontend_fw",
+      "title": "Frontend framework: React or Vue component-based development",
+      "skill": "fullstack",
+      "to_level": 1,
+      "prereqs": [
+        "web_js"
+      ],
+      "hours": 45,
+      "why": "Your app needs a modern frontend framework."
+    },
+    {
+      "id": "fs_backend_api",
+      "title": "Backend API: Node.js/Express or Flask REST APIs",
+      "skill": "fullstack",
+      "to_level": 2,
+      "prereqs": [
+        "fs_frontend_fw",
+        "sql_basics"
+      ],
+      "hours": 60,
+      "why": "Real apps need server-side logic and data handling."
+    },
+    {
+      "id": "fs_deploy",
+      "title": "Full-stack deployment: containerize and deploy your app",
+      "skill": "fullstack",
+      "to_level": 3,
+      "prereqs": [
+        "fs_backend_api",
+        "git_branching"
+      ],
+      "hours": 40,
+      "why": "A live deployment is far stronger than code on a laptop."
+    },
+    {
+      "id": "sql_basics",
+      "title": "SQL basics: SELECT, WHERE, GROUP BY",
+      "skill": "sql",
+      "to_level": 1,
+      "prereqs": [],
+      "hours": 25,
+      "why": "Almost every role uses databases."
+    },
+    {
+      "id": "sql_joins",
+      "title": "SQL: joins, subqueries, window functions",
+      "skill": "sql",
+      "to_level": 2,
+      "prereqs": [
+        "sql_basics"
+      ],
+      "hours": 35,
+      "why": "Joins are asked in most interviews."
+    },
+    {
+      "id": "sql_advanced",
+      "title": "SQL: query optimization and real datasets",
+      "skill": "sql",
+      "to_level": 3,
+      "prereqs": [
+        "sql_joins"
+      ],
+      "hours": 40,
+      "why": "Needed for analyst and data-heavy roles."
+    },
+    {
+      "id": "git_basics",
+      "title": "Git and GitHub basics: commit, push, branch",
+      "skill": "git",
+      "to_level": 1,
+      "prereqs": [],
+      "hours": 10,
+      "why": "Every team uses version control."
+    },
+    {
+      "id": "git_branching",
+      "title": "Git: branching strategies, pull requests, merge conflicts",
+      "skill": "git",
+      "to_level": 2,
+      "prereqs": [
+        "git_basics"
+      ],
+      "hours": 15,
+      "why": "Team collaboration requires proper Git workflows."
+    },
+    {
+      "id": "git_collab",
+      "title": "Git workflows and CI/CD integration (GitHub Actions)",
+      "skill": "git",
+      "to_level": 3,
+      "prereqs": [
+        "git_branching"
+      ],
+      "hours": 25,
+      "why": "Core skill for DevOps roles."
+    },
+    {
+      "id": "stats_basics",
+      "title": "Statistics basics: mean, variance, probability",
+      "skill": "statistics",
+      "to_level": 1,
+      "prereqs": [],
+      "hours": 40,
+      "why": "The language of data and ML."
+    },
+    {
+      "id": "stats_inference",
+      "title": "Statistics: distributions, hypothesis tests",
+      "skill": "statistics",
+      "to_level": 2,
+      "prereqs": [
+        "stats_basics"
+      ],
+      "hours": 50,
+      "why": "Needed to draw correct conclusions from data."
+    },
+    {
+      "id": "stats_advanced",
+      "title": "Applied statistics and A/B testing on real data",
+      "skill": "statistics",
+      "to_level": 3,
+      "prereqs": [
+        "stats_inference"
+      ],
+      "hours": 50,
+      "why": "Analyst roles are judged on this."
+    },
+    {
+      "id": "ml_intro",
+      "title": "Machine learning intro: regression, classification",
+      "skill": "ml_basics",
+      "to_level": 1,
+      "prereqs": [
+        "prog_oop",
+        "stats_basics"
+      ],
+      "hours": 50,
+      "why": "First step into ML."
+    },
+    {
+      "id": "ml_models",
+      "title": "ML models: trees, SVM, evaluation, scikit-learn",
+      "skill": "ml_basics",
+      "to_level": 2,
+      "prereqs": [
+        "ml_intro"
+      ],
+      "hours": 70,
+      "why": "You must be able to train and evaluate models."
+    },
+    {
+      "id": "ml_deploy",
+      "title": "End-to-end ML project: data to deployed model",
+      "skill": "ml_basics",
+      "to_level": 3,
+      "prereqs": [
+        "ml_models",
+        "stats_inference"
+      ],
+      "hours": 80,
+      "why": "ML jobs value complete projects over theory."
+    },
+    {
+      "id": "sd_basics",
+      "title": "System design basics: client-server, databases, APIs",
+      "skill": "system_design",
+      "to_level": 1,
+      "prereqs": [
+        "prog_oop",
+        "sql_basics"
+      ],
+      "hours": 40,
+      "why": "You need the vocabulary before the case studies."
+    },
+    {
+      "id": "sd_scalable",
+      "title": "System design: caching, load balancing, scaling",
+      "skill": "system_design",
+      "to_level": 2,
+      "prereqs": [
+        "sd_basics",
+        "dsa_intermediate"
+      ],
+      "hours": 60,
+      "why": "Asked in interviews for experienced candidates."
+    },
+    {
+      "id": "sd_case_studies",
+      "title": "System design case studies (URL shortener, chat app)",
+      "skill": "system_design",
+      "to_level": 3,
+      "prereqs": [
+        "sd_scalable"
+      ],
+      "hours": 60,
+      "why": "Product-company interviews include design rounds."
+    },
+    {
+      "id": "cloud_basics",
+      "title": "Cloud basics: compute, storage, networking",
+      "skill": "cloud",
+      "to_level": 1,
+      "prereqs": [
+        "prog_basics"
+      ],
+      "hours": 30,
+      "why": "Most software now runs on the cloud."
+    },
+    {
+      "id": "cloud_services",
+      "title": "Cloud services: AWS/Azure/GCP core services",
+      "skill": "cloud",
+      "to_level": 2,
+      "prereqs": [
+        "cloud_basics"
+      ],
+      "hours": 50,
+      "why": "Deep dive into major cloud provider services."
+    },
+    {
+      "id": "cloud_cicd",
+      "title": "Docker, Kubernetes and CI/CD for deployment",
+      "skill": "cloud",
+      "to_level": 3,
+      "prereqs": [
+        "cloud_services",
+        "git_collab"
+      ],
+      "hours": 60,
+      "why": "Core daily tools for DevOps roles."
+    },
+    {
+      "id": "apt_quant",
+      "title": "Aptitude basics: percentages, ratios, time and work",
+      "skill": "aptitude",
+      "to_level": 1,
+      "prereqs": [],
+      "hours": 30,
+      "why": "First round of most campus drives."
+    },
+    {
+      "id": "apt_logical",
+      "title": "Aptitude + logical reasoning practice sets",
+      "skill": "aptitude",
+      "to_level": 2,
+      "prereqs": [
+        "apt_quant"
+      ],
+      "hours": 50,
+      "why": "Speed and accuracy decide cut-offs."
+    },
+    {
+      "id": "apt_mock_tests",
+      "title": "Full-length aptitude mock tests",
+      "skill": "aptitude",
+      "to_level": 3,
+      "prereqs": [
+        "apt_logical"
+      ],
+      "hours": 40,
+      "why": "Builds exam stamina and time management."
+    },
+    {
+      "id": "comm_basics",
+      "title": "Communication basics: speaking and email writing",
+      "skill": "communication",
+      "to_level": 1,
+      "prereqs": [],
+      "hours": 20,
+      "why": "You will explain your work to others every day."
+    },
+    {
+      "id": "comm_gd",
+      "title": "Group discussion and presentation skills",
+      "skill": "communication",
+      "to_level": 2,
+      "prereqs": [
+        "comm_basics"
+      ],
+      "hours": 30,
+      "why": "Many campus drives have GD rounds."
+    },
+    {
+      "id": "comm_hr_interview",
+      "title": "HR interview practice and behavioral questions",
+      "skill": "communication",
+      "to_level": 3,
+      "prereqs": [
+        "comm_gd"
+      ],
+      "hours": 30,
+      "why": "Confident presentation in HR rounds sets you apart."
+    },
+    {
+      "id": "proj_mini",
+      "title": "Build one mini project and put it on GitHub",
+      "skill": "projects",
+      "to_level": 1,
+      "prereqs": [
+        "prog_basics"
+      ],
+      "hours": 40,
+      "why": "Proof that you can build things."
+    },
+    {
+      "id": "proj_major",
+      "title": "Build a major project with real users or real data",
+      "skill": "projects",
+      "to_level": 2,
+      "prereqs": [
+        "proj_mini",
+        "prog_oop"
+      ],
+      "hours": 80,
+      "why": "Recruiters ask about projects in almost every interview."
+    },
+    {
+      "id": "proj_portfolio",
+      "title": "Build a portfolio project with live demo and comprehensive documentation",
+      "skill": "projects",
+      "to_level": 3,
+      "prereqs": [
+        "proj_major",
+        "git_collab"
+      ],
+      "hours": 120,
+      "why": "A polished flagship project can carry your resume."
+    },
+    {
+      "id": "extra_clubs",
+      "title": "Join a technical club or committee",
+      "skill": "extracurricular",
+      "to_level": 1,
+      "prereqs": [],
+      "hours": 10,
+      "why": "Peers, mentors and early exposure."
+    },
+    {
+      "id": "extra_hackathon",
+      "title": "Take part in a hackathon",
+      "skill": "extracurricular",
+      "to_level": 2,
+      "prereqs": [
+        "extra_clubs"
+      ],
+      "hours": 30,
+      "why": "Teamwork under pressure, plus a story for interviews."
+    },
+    {
+      "id": "extra_opensource",
+      "title": "Contribute to open-source projects",
+      "skill": "extracurricular",
+      "to_level": 3,
+      "prereqs": [
+        "extra_hackathon"
+      ],
+      "hours": 30,
+      "why": "Shows leadership and community involvement."
+    },
+    {
+      "id": "resume_ats",
+      "title": "Build an ATS-friendly resume and LinkedIn profile",
+      "skill": null,
+      "to_level": null,
+      "prereqs": [],
+      "hours": 15,
+      "why": "Your resume decides if you even get a first call.",
+      "stage": 3
+    },
+    {
+      "id": "linkedin_github",
+      "title": "Optimize LinkedIn and GitHub profiles for recruiters",
+      "skill": null,
+      "to_level": null,
+      "prereqs": [
+        "resume_ats"
+      ],
+      "hours": 10,
+      "why": "Recruiters check your online presence before interviews.",
+      "stage": 3
+    },
+    {
+      "id": "mock_interview",
+      "title": "Give mock technical and HR interviews",
+      "skill": null,
+      "to_level": null,
+      "prereqs": [
+        "resume_ats"
+      ],
+      "hours": 40,
+      "why": "Practice under real conditions before the real thing.",
+      "stage": 4
+    },
+    {
+      "id": "company_research",
+      "title": "Research companies and understand their culture and requirements",
+      "skill": null,
+      "to_level": null,
+      "prereqs": [
+        "linkedin_github"
+      ],
+      "hours": 20,
+      "why": "Know where you're applying and why you want to join.",
+      "stage": 4
+    },
+    {
+      "id": "coding_contests",
+      "title": "Participate in coding contests (LeetCode, Codeforces)",
+      "skill": null,
+      "to_level": null,
+      "prereqs": [
+        "dsa_intermediate"
+      ],
+      "hours": 30,
+      "why": "Contest performance demonstrates problem-solving skills.",
+      "stage": 4
+    },
+    {
+      "id": "internship_search",
+      "title": "Apply for summer internships",
+      "skill": null,
+      "to_level": null,
+      "prereqs": [
+        "resume_ats",
+        "proj_major"
+      ],
+      "hours": 40,
+      "why": "Internships are the strongest route to full-time offers.",
+      "stage": 4
+    },
+    {
+      "id": "higher_studies_prep",
+      "title": "Prepare for higher-studies exams (GATE/GRE) and applications",
+      "skill": null,
+      "to_level": null,
+      "prereqs": [],
+      "hours": 100,
+      "why": "Your goal is higher studies, so exam preparation starts early.",
+      "stage": 4
+    },
+    {
+      "id": "placement_applications",
+      "title": "Track and apply to company drives",
+      "skill": null,
+      "to_level": null,
+      "prereqs": [
+        "mock_interview",
+        "resume_ats"
+      ],
+      "hours": 30,
+      "why": "Placement season is the time to apply widely.",
+      "stage": 5
+    }
   ]
 }

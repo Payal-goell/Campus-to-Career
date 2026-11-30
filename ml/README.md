@@ -61,7 +61,7 @@ JSON: { source, steps[], total_hours, hours_available, skipped_for_lack_of_time,
 | Factor | Type | Range / values | Notes |
 |--------|------|----------------|-------|
 | **course** | enum | `CSE`, `IT`, `ECE`, `EE`, `ME`, `OTHER` | One-hot in features |
-| **role** | enum | `sde`, `web_dev`, `data_analyst`, `ml_engineer`, `cloud_devops` | Target job family |
+| **role** | enum | `sde`, `web_developer`, `data_analyst`, `ml_engineer`, `cloud_devops` | Target job family |
 | **goal** | enum | `product_company`, `service_company`, `startup`, `higher_studies` | Adjusts required skill levels |
 | **skills** | map | each skill → **0–3** | See skill scale below |
 | **weekly_hours** | float | **1–60** | Hours the student can study per week |
@@ -97,7 +97,7 @@ Goal adjustments are applied **only** to skills the role already requires (> 0),
 | Role id | Label | Highlights (base) |
 |---------|-------|-------------------|
 | `sde` | Software Engineer | programming 3, dsa 3, system_design 2, git 2, projects 2 |
-| `web_dev` | Web Developer | web_basics 3, fullstack 3, programming 2, dsa 2 |
+| `web_developer` | Web Developer | web_basics 3, fullstack 3, programming 2, dsa 2 |
 | `data_analyst` | Data Analyst | sql 3, statistics 3, communication 3, programming 2 |
 | `ml_engineer` | ML Engineer | programming 3, statistics 3, ml_basics 3 |
 | `cloud_devops` | Cloud / DevOps | cloud 3, git 3, programming 2 |
@@ -146,7 +146,7 @@ Name and mobile are **not** in this vector.
 
 The model is a **multi-label classifier**: one binary label per catalog milestone.
 
-- Catalog size: **53** milestones (`catalog.json`)  
+- Catalog size: **50** milestones (`catalog.json`)  
 - Label `1` = “this step is relevant for this student” (before time capping)  
 - Label `0` = not relevant  
 
@@ -154,8 +154,8 @@ During Phase 1 training, labels come from the **rule teacher** (`rules.rule_sele
 
 ### Milestone kinds
 
-1. **Skill ladders** — e.g. `prog_basics` → `prog_intermediate` → `prog_advanced` with `skill` + `to_level`  
-2. **Special / stage steps** — `skill = null` (resume, internship, mocks, placement, higher studies, academic plan, habits, certs, testing, web security, portfolio)
+1. **Skill ladders** — e.g. `prog_basics` → `prog_oop` → `prog_advanced` with `skill` + `to_level`  
+2. **Special / stage steps** — `skill = null` (resume, linkedin, mock interview, placement, higher studies, coding contests, etc.)
 
 Each milestone has: `id`, `title`, `skill`, `to_level`, `prereqs[]`, `hours`, `why`, `stage`.
 
