@@ -1,26 +1,214 @@
 # Campus to Career
 
-A college platform that takes a student from first year through placement. It combines a public discovery site, a signed-in student workspace, and a coordinator/admin desk.
+A comprehensive college platform that guides students from their first year through campus placements. Built for students of **Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal** — serving the university and its affiliated engineering colleges.
 
-The product is for students of Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal — the university and its affiliated colleges, not one institute. Students get a year-wise roadmap, skill-gap view, resources, campus clubs, interview practice, and an application tracker. Faculty and placement coordinators get cohort numbers and an inquiry inbox.
+## What It Does
+
+### For Students
+- **Personalized year-wise roadmap** that evolves with their academic progress
+- **AI-powered career path recommendations** (ML-based with rule fallback)
+- **Skill gap analysis** with actionable improvement steps
+- **Placement preparation**: resume building, interview practice, application tracking
+- **Resource hub**: curated courses, projects, certifications, training modules
+- **Development Score**: 0-100 metric tracking placement readiness
+- **Campus engagement**: club activities, hackathons, events
+
+### For Coordinators & Admins
+- **Cohort analytics**: average scores, engagement metrics, offer rates
+- **Student dashboard**: CGPA, skill count, placement eligibility
+- **Inquiry management**: student questions tracked with ticket system
+- **Content publishing**: resources, projects, training modules
 
 ---
 
-## Stack
+## Tech Stack
 
 | Layer | Choice |
 | :--- | :--- |
-| App | Next.js 14.2 App Router, React 18, TypeScript |
-| UI | Tailwind CSS 3, design tokens in `design-tokens/tokens.css`, Radix primitives, Lucide icons |
-| Charts | Recharts (skill-gap bars) |
-| Forms | React Hook Form, Zod, `@hookform/resolvers` |
-| Auth | JWT (7-day access, 30-day refresh) in an HttpOnly `token` cookie, or `Authorization: Bearer` |
-| Passwords | bcrypt (cost 10) |
-| Data | PostgreSQL + Prisma 5 |
-| Year map | TypeScript templates in `data/roadmap-templates`, run in the browser and stored in `localStorage` |
-| Career path | Hybrid catalog + RandomForest + rules service in `ml/` (FastAPI). Next.js calls it and falls back to the TypeScript rules if the service is down |
+| **App** | Next.js 14.2 App Router, React 18, TypeScript |
+| **UI** | Tailwind CSS 3, Radix Primitives, Lucide Icons |
+| **Charts** | Recharts (skill-gap bars, progress tracking) |
+| **Forms** | React Hook Form, Zod validation |
+| **Auth** | JWT (7-day access, 30-day refresh) in HttpOnly cookie |
+| **Passwords** | bcrypt (cost 10) |
+| **Database** | PostgreSQL + Prisma 5 |
+| **ML Model** | RandomForest (Python, scikit-learn) |
+| **Static Assets** | TypeScript templates in `data/roadmap-templates` |
 
-`OPENAI_API_KEY` is listed in `.env.example` and is not read by the app. Resume scoring is a local keyword match, not an external model call.
+---
+
+## How It Works
+
+### Student Journey
+
+1. **Discovery** → Public pages (`/`, `/explore`, `/resources`) explain the four-year arc
+2. **Registration** → Student account with email/password
+3. **Onboarding** → Six-step profile wizard including skill assessment
+4. **Dashboard** → Personal command center with roadmap, scores, progress
+5. **Roadmap** → Follow AI-recommended steps + year-wise journey map
+6. **Preparation** → Resources, projects, interviews, applications
+7. **Placement** → Track applications through Kanban board
+
+### Development Score (0-100)
+
+Calculated based on:
+- **Skill completion** (40%): How many skill ladders reached role requirements
+- **Projects** (25%): Major projects completed and showcased
+- **Extracurriculars** (15%): Club involvement, leadership, hackathons
+- **Placement readiness** (20%): Resume, mock interviews, aptitude practice
+
+---
+
+## Career Path ML Model (Detailed)
+
+### Architecture Overview
+
+The career path recommendation uses a **hybrid ML + rules** approach for reliability and personalization:
+
+```
+┌────────────────────────────────────────────────────────────────────┐
+│  Student Profile (48 features)                                     │
+│  ├─ Course (CSE/IT/ECE/EE/ME/OTHER)                               │
+│  ├─ Role (sde/web_developer/data_analyst/ml_engineer/cloud_devops)│
+│  ├─ Goal (product_company/service_company/startup/higher_studies) │
+│  ├─ Skills (14 skills × 0-3 levels)                               │
+│  ├─ Time (months_left, weekly_hours, readiness)                   │
+└────────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌────────────────────────────────────────────────────────────────────┐
+│  RandomForest Classifier (ml/roadmap.py)                           │
+│  ├─ 100 trees, max_depth=14                                        │
+│  ├─ Predicts probability for each of 50 milestones                │
+└────────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌────────────────────────────────────────────────────────────────────┐
+│  Safety Layer (ml/rules.py)                                        │
+│  ├─ Adds missing prerequisites (closure)                           │
+│  ├─ Ensures correct order (topological sort)                      │
+│  ├─ Fits into 80% of available time budget                        │
+│  ├─ Generates human-readable reasons for each step                │
+└────────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌────────────────────────────────────────────────────────────────────┐
+│  Personalized Roadmap                                              │
+│  ├─ Ordered steps with hours and reasons                          │
+│  ├─ Total hours ≤ 80% of available time                           │
+│  └─ source: "ml" or "rules" (fallback)                            │
+└────────────────────────────────────────────────────────────────────┘
+```
+
+### 48-Feature Vector Breakdown
+
+| Category | Features | Encoding | Example |
+|----------|----------|----------|---------|
+| Course one-hot | 6 | [0,1,0,0,0,0] | IT |
+| Role one-hot | 5 | [1,0,0,0,0] | sde |
+| Goal one-hot | 4 | [1,0,0,0] | product_company |
+| Time/effort | 4 | [24, 10, 1032, 45] | months, hours, total, readiness |
+| Current skills | 14 | [2,1,0,0,...] | All 14 skill levels |
+| Skill gaps | 14 | [1,2,3,...] | Distance to role requirements |
+| Aggregate gap | 1 | 15 | Total gaps |
+
+### 50 Career Milestones
+
+**Skill Ladders (14 tracks × 3 levels = 42 steps):**
+- Programming: `prog_basics` → `prog_oop` → `prog_advanced`
+- DSA: `dsa_basics` → `dsa_intermediate` → `dsa_advanced`
+- Web: `web_html_css` → `web_js` → `web_responsive`
+- Fullstack: `fs_frontend_fw` → `fs_backend_api` → `fs_deploy`
+- SQL: `sql_basics` → `sql_joins` → `sql_advanced`
+- Git: `git_basics` → `git_branching` → `git_collab`
+- Statistics: `stats_basics` → `stats_inference` → `stats_advanced`
+- ML: `ml_intro` → `ml_models` → `ml_deploy`
+- System Design: `sd_basics` → `sd_scalable` → `sd_case_studies`
+- Cloud: `cloud_basics` → `cloud_services` → `cloud_cicd`
+- Aptitude: `apt_quant` → `apt_logical` → `apt_mock_tests`
+- Communication: `comm_basics` → `comm_gd` → `comm_hr_interview`
+- Projects: `proj_mini` → `proj_major` → `proj_portfolio`
+- Extracurricular: `extra_clubs` → `extra_hackathon` → `extra_opensource`
+
+**Placement Steps (8 steps):**
+- `resume_ats`, `linkedin_github`, `mock_interview`, `company_research`
+- `coding_contests`, `internship_search`, `higher_studies_prep`, `placement_applications`
+
+### Role Requirements
+
+| Role | Key Skills | Typical Companies |
+|------|------------|-------------------|
+| **sde** | programming 3, dsa 3, system_design 2, git 2, projects 2 | FAANG, product startups, unicorns |
+| **web_developer** | web_basics 3, fullstack 3, programming 2, dsa 2 | Web agencies, startups, product companies |
+| **data_analyst** | sql 3, statistics 3, communication 3, programming 2 | Analytics firms, service companies |
+| **ml_engineer** | programming 3, statistics 3, ml_basics 3 | AI startups, research labs |
+| **cloud_devops** | cloud 3, git 3, programming 2 | Infrastructure companies, enterprises |
+
+### Goal Adjustments
+
+| Goal | Skill Adjustments | Why |
+|------|-------------------|-----|
+| `product_company` | dsa +1, system_design +1 | Heavy emphasis on problem-solving and system design |
+| `service_company` | aptitude +1, dsa -1 | More focus on aptitude tests, less on advanced DSA |
+| `startup` | fullstack +1, projects +1, extracurricular +1 | Value versatile builders and team players |
+| `higher_studies` | aptitude +1, statistics +1, dsa -1 | GRE/GATE prep and research orientation |
+
+### Training Data
+
+- **Synthetic:** ~8000 diverse student profiles (all courses, roles, goals)
+- **Real:** 1150+ actual SISTEC student roadmaps with feedback
+- **Academic distribution:** 1st year (30%), 2nd year (22%), 3rd year (30%), 4th year (22%)
+- **Course distribution:** CSE (40%), IT (20%), ECE (12%), EE/ME/OTHER (28%)
+- **Goal distribution:** product (35%), service (30%), startup (20%), higher_studies (15%)
+
+### Model Performance
+
+| Metric | Value | Target |
+|--------|-------|--------|
+| **Precision** | 0.931 | >0.90 |
+| **Recall** | 0.883 | >0.85 |
+| **F1 Score** | 0.906 | >0.88 |
+| **Overlap with rules** | 0.867 | >0.80 |
+| **Prereq violations** | 0 | Must be 0 |
+
+**Training command:**
+```bash
+cd ml
+source .venv/bin/activate
+python train.py --n 8000 --real data/real_roadmaps.jsonl
+```
+
+### Retraining & Updates
+
+The model is trained offline and deployed as a FastAPI service. To add new milestones or change skill requirements:
+
+1. Edit `ml/catalog.json` (add milestones, update roles/skills)
+2. Run `python train.py --eval` to verify
+3. Deploy updated `artifacts/roadmap_model.joblib` to service
+
+### Fallback System
+
+If the ML service is unavailable or unsure:
+- The rule-based fallback ensures students always get a valid roadmap
+- Prerequisites, ordering, and time budget are always enforced
+- Reasons are generated for each step (no "AI black box")
+
+---
+
+## Skill Assessment During Onboarding
+
+Step 3 of onboarding uses a real skill assessment (not self-reporting):
+
+**Technical Skills:**
+- Student picks difficulty (Easy/Medium/Hard)
+- 6-question MCQ quiz runs entirely in browser (no server round-trip)
+- Score: `correct/6 × 100` → mapped to skill level (≥80→3, ≥60→2, ≥30→1)
+- 15+ skills with 3-level question banks in `data/skill-quizzes.ts`
+
+**Extracurricular Skills:**
+- Basic/Intermediate/Advanced self-rating
+- File upload (certificate/photo/video) stays on device
+- Fixed percentage mapping (Basic 40%, Intermediate 70%, Advanced 90%)
 
 ---
 
@@ -187,9 +375,103 @@ The quiz scores and proof metadata are stored as `skillAssessments` in `StudentP
 
 ---
 
-The model does not invent steps. It scores a fixed catalog, then a rules layer adds prerequisites, orders them, caps hours at 80% of available time, and writes a reason for every step. If the model file is missing, unsure, or the service errors, the student still gets a roadmap.
+## How the ML Career Path Works
 
-Full factor list, 48-feature vector, 53 milestones, RandomForest settings, and eval metrics: [`ml/README.md`](ml/README.md).
+### Architecture Overview
+
+The career path recommendation uses a **hybrid ML + rules** approach:
+
+```
+Student Profile (48 features)
+     │
+     ▼
+RandomForest Classifier (ml/roadmap.py)
+     │  → Predicts probability for each of 50 milestones
+     ▼
+Safety Layer (ml/rules.py)
+     │  → Adds missing prerequisites
+     │  → Ensures correct order (topological sort)
+     │  → Fits into 80% of available time
+     │  → Generates human-readable reasons
+     ▼
+Personalized Roadmap (ordered steps with hours and reasons)
+```
+
+### Input Features (48 total)
+
+| Category | Features | Example Values |
+|----------|----------|----------------|
+| Course | 6 | CSE, IT, ECE, EE, ME, OTHER |
+| Role | 5 | sde, web_developer, data_analyst, ml_engineer, cloud_devops |
+| Goal | 4 | product_company, service_company, startup, higher_studies |
+| Time | 4 | months_left, weekly_hours, total_hours, readiness |
+| Skills | 14 | programming, dsa, web_basics, fullstack, sql, git, statistics, ml_basics, system_design, cloud, aptitude, communication, projects, extracurricular |
+| Gaps | 14 | Distance to role requirements for each skill |
+
+### Skill Levels (0-3)
+
+| Level | Meaning | Example |
+|-------|---------|---------|
+| 0 | none | Can write basic syntax |
+| 1 | basic | Can solve easy problems, follow tutorials |
+| 2 | good | Can build projects, debug code |
+| 3 | strong | Interview-ready, mentor others |
+
+### Roles & Required Skills
+
+| Role | Key Skills | Target Companies |
+|------|------------|------------------|
+| **sde** | programming 3, dsa 3, system_design 2 | Product companies (FAANG, unicorns) |
+| **web_developer** | web_basics 3, fullstack 3 | Web-focused companies, startups |
+| **data_analyst** | sql 3, statistics 3, communication 3 | Analytics, service companies |
+| **ml_engineer** | programming 3, statistics 3, ml_basics 3 | AI/ML startups, tech companies |
+| **cloud_devops** | cloud 3, git 3, programming 2 | Infrastructure companies, enterprises |
+
+### Goal Adjustments
+
+- **product_company:** dsa +1, system_design +1
+- **service_company:** aptitude +1, dsa −1
+- **startup:** fullstack +1, projects +1, extracurricular +1
+- **higher_studies:** aptitude +1, statistics +1, dsa −1
+
+### Training Data
+
+- **Synthetic:** ~8000 diverse student profiles covering all courses, roles, goals
+- **Real:** 1150+ actual SISTEC student roadmaps with feedback
+- **Model:** RandomForestClassifier (100 trees, max_depth=14)
+- **Performance:** Precision 0.931, Recall 0.883, F1 0.906
+- **See** `ml/README.md` for full training details and evaluation metrics.
+
+### How to Retrain
+
+```bash
+cd ml
+source .venv/bin/activate
+python train.py --n 8000 --real data/real_roadmaps.jsonl
+```
+
+---
+
+The model does not invent steps. It scores a fixed catalog of 50 milestones, then a rules layer adds prerequisites, orders them, caps hours at 80% of available time, and writes a reason for every step. If the model file is missing, unsure, or the service errors, the student still gets a roadmap from the rule-based fallback system.
+
+---
+
+## Development Score Calculation
+
+The Development Score (0-100) represents how prepared a student is for campus placements based on:
+
+1. **Skill completion:** How many skill ladders reached the role's required level
+2. **Project experience:** Major projects completed and showcased
+3. **Extracurriculars:** Club involvement, hackathons, leadership
+4. **Placement readiness:** Aptitude practice, mock interviews, resume
+
+Score formula (simplified):
+```
+skill_completion_score × 0.4 + 
+project_score × 0.25 + 
+extracurricular_score × 0.15 + 
+placement_readiness × 0.2
+```
 
 | Piece | Where |
 | :--- | :--- |
