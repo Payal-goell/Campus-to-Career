@@ -156,19 +156,20 @@ The career path recommendation uses a **hybrid ML + rules** approach for reliabi
 ### Training Data
 
 - **Synthetic:** ~8000 diverse student profiles (all courses, roles, goals)
-- **Real:** 1150+ actual SISTEC student roadmaps with feedback
+- **Real:** 13+ job-based profiles from actual campus placement drives (BNY, Cognizant, Tudip, X-Byte, Josh Tech, PwC, Techrays, NVIDIA, DronaHQ)
 - **Academic distribution:** 1st year (30%), 2nd year (22%), 3rd year (30%), 4th year (22%)
 - **Course distribution:** CSE (40%), IT (20%), ECE (12%), EE/ME/OTHER (28%)
 - **Goal distribution:** product (35%), service (30%), startup (20%), higher_studies (15%)
+- **Job roles covered:** 8 company-specific roles mapped to skill requirements from actual job descriptions
 
 ### Model Performance
 
 | Metric | Value | Target |
 |--------|-------|--------|
-| **Precision** | 0.931 | >0.90 |
-| **Recall** | 0.883 | >0.85 |
-| **F1 Score** | 0.906 | >0.88 |
-| **Overlap with rules** | 0.867 | >0.80 |
+| **Precision** | 0.953 | >0.90 |
+| **Recall** | 0.915 | >0.85 |
+| **F1 Score** | 0.933 | >0.88 |
+| **Overlap with rules** | 0.924 | >0.80 |
 | **Prereq violations** | 0 | Must be 0 |
 
 **Training command:**

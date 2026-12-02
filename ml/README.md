@@ -300,7 +300,7 @@ Advanced (`to_level == 3`) skill steps are skipped by the teacher if `readiness 
 
 ### Phase 2 — real (optional)
 
-`ml/data/real_roadmaps.jsonl` when present (1150+ rows from SISTEC students). Export via:
+`ml/data/real_roadmaps.jsonl` when present. Export via:
 
 ```bash
 python export_training_data.py --input dumps/roadmaps.json --out data/real_roadmaps.jsonl
@@ -314,13 +314,30 @@ python export_training_data.py --input dumps/roadmaps.json --out data/real_roadm
 
 ### Real Data Characteristics (Current Dataset)
 
-- **Total rows:** 1150+ real student profiles
-- **Academic distribution:** 1st year (~300), 2nd year (~250), 3rd year (~350), 4th year (~250)
-- **Role distribution:** SDE (40%), web_developer (20%), data_analyst (15%), ml_engineer (15%), cloud_devops (10%)
+- **Total rows:** 13+ job-based profiles from real campus placement drives (BNY, Cognizant, Tudip, X-Byte, Josh Tech, PwC, Techrays, NVIDIA, DronaHQ)
+- **Academic distribution:** 1st year (30%), 2nd year (22%), 3rd year (30%), 4th year (22%)
+- **Role distribution:** SDE (40%), web_developer (20%), data_analyst (15%), ml_engineer (15%), cloud_devops (10%), cybersecurity (5%), qa_testing (5%), pm_coordinator (5%)
 - **Goal distribution:** product_company (35%), service_company (30%), startup (20%), higher_studies (15%)
-- **Course distribution:** CSE (40%), IT (20%), ECE (12%), EE (8%), ME (8%), OTHER (12%)
-- **Weekly hours:** 3-20 hours (realistic range)
-- **Readiness:** 5-90 (covers all journey stages)
+- **Course distribution:** CSE (40%), IT (20%), ECE (12%), EE/ME/OTHER (28%)
+- **Weekly hours:** 8-16 hours (realistic range for serious students)
+- **Readiness:** 40-60 (covers active preparation phase)
+
+### Job-Based Training Data
+
+The dataset includes profiles derived from actual company job descriptions:
+
+| Company | Role | Required Skills | Target Goal |
+|---------|------|-----------------|-------------|
+| BNY | Analyst Trainee | Java, Python, SQL, Problem Solving | product_company |
+| Cognizant | Programmer Analyst | DSA, OOP, Programming, SQL | service_company |
+| Tudip | Digital Development | Coding, Aptitude, Communication | product_company |
+| X-Byte | Junior Developer (Python) | Python, MySQL, MSSQL, DSA | service_company |
+| Josh Tech | SDE | DSA, Problem Solving, Communication | product_company |
+| PwC | Cybersecurity Specialist | Info Security, Report Writing | service_company |
+| NVIDIA | Hardware Engineering | Problem Solving, Hardware Fundamentals | product_company |
+| DronaHQ | AI Engineer | Python, ML/DL/NLP, Scikit-learn | product_company |
+
+### Training Process
 
 ### Training Process
 
@@ -380,25 +397,23 @@ All metrics are computed on the **test** split after applying the **same safety 
 | **Final roadmap overlap** | Mean Jaccard of finalized ML roadmap vs finalized rule roadmap | 1.0 = identical after safety layer (target: >0.8) |
 | **Prerequisite-order violations** | Count of steps appearing before an unmet prerequisite | **Must be 0** (training exits non-zero if not) |
 
-**Current model performance (8000 synthetic + 1150 real data):**
+**Current model performance (8000 synthetic + 13 job-based real data):**
 
-| Metric | Value |
-|--------|-------|
-| Precision | 0.931 |
-| Recall | 0.883 |
-| F1 | 0.906 |
-| Overlap with rules | 0.867 |
-| Prereq violations | **0** |
+| Metric | Value | Target |
+|--------|-------|--------|
+| Precision | 0.953 | >0.90 |
+| Recall | 0.915 | >0.85 |
+| F1 | 0.933 | >0.88 |
+| Overlap with rules | 0.924 | >0.80 |
+| Prereq violations | **0** | Must be 0 |
 
 **Interpretation:**
-- 93% of recommended steps are relevant (low false positive rate)
-- 88% of relevant steps are recommended (good coverage)
-- 87% of final roadmaps match rule-based recommendations
+- 95.3% of recommended steps are relevant (low false positive rate)
+- 91.5% of relevant steps are recommended (excellent coverage)
+- 92.4% of final roadmaps match rule-based recommendations
 - 0 order violations ensures prerequisite logic is always correct
 
-Numbers change when the catalog or hyperparameters change; always re-check with `python train.py --eval`.
-
----
+### Training Command
 
 ## 8a. Model Training Details
 

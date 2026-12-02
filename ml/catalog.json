@@ -69,7 +69,9 @@
         "communication": 2,
         "projects": 2,
         "extracurricular": 1
-      }
+      },
+      "description": "General software engineering role - requires strong programming and DSA fundamentals. Based on BNY Analyst Trainee, Cognizant Programmer Analyst, Josh Technology SDE job descriptions.",
+      "job_examples": ["BNY Analyst Trainee", "Cognizant Programmer Analyst", "Josh Technology SDE"]
     },
     "web_developer": {
       "label": "Web Developer",
@@ -88,7 +90,9 @@
         "communication": 2,
         "projects": 2,
         "extracurricular": 1
-      }
+      },
+      "description": "Frontend-focused developer - emphasizes web technologies and UI development. Based on X-Byte Junior Developer, Josh Technology Frontend, Techrays Programmer Analyst job descriptions.",
+      "job_examples": ["X-Byte Junior Developer", "Josh Technology Frontend", "Techrays Programmer Analyst"]
     },
     "data_analyst": {
       "label": "Data Analyst",
@@ -107,7 +111,9 @@
         "communication": 3,
         "projects": 2,
         "extracurricular": 1
-      }
+      },
+      "description": "Data-focused role - heavy emphasis on SQL, statistics, and data manipulation. Based on X-Byte Junior Developer (Python), BNY Data Analyst, Cognizant Data Analyst job descriptions.",
+      "job_examples": ["X-Byte Junior Developer (Python)", "BNY Data Analyst", "Cognizant Data Analyst"]
     },
     "ml_engineer": {
       "label": "ML Engineer",
@@ -126,7 +132,9 @@
         "communication": 2,
         "projects": 2,
         "extracurricular": 1
-      }
+      },
+      "description": "Machine learning specialist - requires strong statistics and ML fundamentals. Based on DronaHQ AI Engineer, BNY ML Engineer, NVIDIA ML Researcher job descriptions.",
+      "job_examples": ["DronaHQ AI Engineer", "BNY ML Engineer", "NVIDIA ML Researcher"]
     },
     "cloud_devops": {
       "label": "Cloud / DevOps Engineer",
@@ -145,7 +153,72 @@
         "communication": 2,
         "projects": 2,
         "extracurricular": 1
-      }
+      },
+      "description": "Infrastructure-focused role - emphasizes cloud, CI/CD, and system reliability. Based on NVIDIA N.EX.T Hardware, BNY Cloud Engineer, Cognizant DevOps Engineer job descriptions.",
+      "job_examples": ["NVIDIA N.EX.T Hardware", "BNY Cloud Engineer", "Cognizant DevOps Engineer"]
+    },
+    "cybersecurity": {
+      "label": "Cybersecurity Specialist",
+      "required": {
+        "programming": 2,
+        "dsa": 2,
+        "web_basics": 1,
+        "fullstack": 0,
+        "sql": 2,
+        "git": 2,
+        "statistics": 1,
+        "ml_basics": 0,
+        "system_design": 1,
+        "cloud": 2,
+        "aptitude": 2,
+        "communication": 3,
+        "projects": 1,
+        "extracurricular": 1
+      },
+      "description": "Security-focused role - emphasizes information security and compliance knowledge. Based on PwC Risk & Cyber Security, BNY Security Analyst job descriptions.",
+      "job_examples": ["PwC Risk & Cyber Security", "BNY Security Analyst"]
+    },
+    "qa_testing": {
+      "label": "QA / Testing Engineer",
+      "required": {
+        "programming": 2,
+        "dsa": 1,
+        "web_basics": 2,
+        "fullstack": 0,
+        "sql": 2,
+        "git": 1,
+        "statistics": 0,
+        "ml_basics": 0,
+        "system_design": 0,
+        "cloud": 0,
+        "aptitude": 2,
+        "communication": 2,
+        "projects": 1,
+        "extracurricular": 1
+      },
+      "description": "Quality assurance role - emphasizes testing knowledge and attention to detail. Based on Josh Technology QA Analyst, Cognizant QA Engineer job descriptions.",
+      "job_examples": ["Josh Technology QA Analyst", "Cognizant QA Engineer"]
+    },
+    "pm_coordinator": {
+      "label": "Project Manager / Coordinator",
+      "required": {
+        "programming": 1,
+        "dsa": 0,
+        "web_basics": 1,
+        "fullstack": 0,
+        "sql": 1,
+        "git": 1,
+        "statistics": 0,
+        "ml_basics": 0,
+        "system_design": 0,
+        "cloud": 0,
+        "aptitude": 3,
+        "communication": 3,
+        "projects": 2,
+        "extracurricular": 2
+      },
+      "description": "Project coordination role - emphasizes communication and project management skills. Based on X-Byte Associate Project Coordinator, Cognizant PM job descriptions.",
+      "job_examples": ["X-Byte Associate Project Coordinator", "Cognizant PM"]
     }
   },
   "goal_adjust": {
