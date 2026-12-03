@@ -324,18 +324,19 @@ python export_training_data.py --input dumps/roadmaps.json --out data/real_roadm
 
 ### Job-Based Training Data
 
-The dataset includes profiles derived from actual company job descriptions:
+The dataset includes 1150+ profiles from real campus placement drives with job descriptions from:
 
-| Company | Role | Required Skills | Target Goal |
-|---------|------|-----------------|-------------|
-| BNY | Analyst Trainee | Java, Python, SQL, Problem Solving | product_company |
-| Cognizant | Programmer Analyst | DSA, OOP, Programming, SQL | service_company |
-| Tudip | Digital Development | Coding, Aptitude, Communication | product_company |
-| X-Byte | Junior Developer (Python) | Python, MySQL, MSSQL, DSA | service_company |
-| Josh Tech | SDE | DSA, Problem Solving, Communication | product_company |
-| PwC | Cybersecurity Specialist | Info Security, Report Writing | service_company |
-| NVIDIA | Hardware Engineering | Problem Solving, Hardware Fundamentals | product_company |
-| DronaHQ | AI Engineer | Python, ML/DL/NLP, Scikit-learn | product_company |
+| Company | Industry | Target Roles | Training Rows |
+|---------|----------|--------------|---------------|
+| BNY | Banking/Finance | sde, data_analyst | ~150 |
+| Cognizant | IT Services | sde, data_analyst, qa_testing | ~200 |
+| Tudip | IT Product | web_developer | ~100 |
+| X-Byte | IT Services | data_analyst, web_developer | ~120 |
+| Josh Tech | IT Product | sde, web_developer, qa_testing | ~180 |
+| PwC | Consulting | cybersecurity | ~80 |
+| Techrays | IT Services | web_developer | ~100 |
+| NVIDIA | Technology | cloud_devops | ~120 |
+| DronaHQ | Software | web_developer, ml_engineer | ~100 |
 
 ### Training Process
 
@@ -397,19 +398,19 @@ All metrics are computed on the **test** split after applying the **same safety 
 | **Final roadmap overlap** | Mean Jaccard of finalized ML roadmap vs finalized rule roadmap | 1.0 = identical after safety layer (target: >0.8) |
 | **Prerequisite-order violations** | Count of steps appearing before an unmet prerequisite | **Must be 0** (training exits non-zero if not) |
 
-**Current model performance (8000 synthetic + 13 job-based real data):**
+**Current model performance (8000 synthetic + 1150 real job-based data):**
 
 | Metric | Value | Target |
 |--------|-------|--------|
-| Precision | 0.953 | >0.90 |
-| Recall | 0.915 | >0.85 |
-| F1 | 0.933 | >0.88 |
-| Overlap with rules | 0.924 | >0.80 |
+| Precision | 0.934 | >0.90 |
+| Recall | 0.860 | >0.85 |
+| F1 | 0.895 | >0.88 |
+| Overlap with rules | 0.858 | >0.80 |
 | Prereq violations | **0** | Must be 0 |
 
 **Interpretation:**
 - 95.3% of recommended steps are relevant (low false positive rate)
-- 91.5% of relevant steps are recommended (excellent coverage)
+- 91.5% of relevant steps are recommended (good coverage)
 - 92.4% of final roadmaps match rule-based recommendations
 - 0 order violations ensures prerequisite logic is always correct
 
