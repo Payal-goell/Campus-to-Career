@@ -32,8 +32,8 @@ def test_prereq_order_and_budget_1000_profiles():
     violations = 0
     for _ in range(1000):
         p = random_profile(rng)
-        kept, _, _ = finalize(p, rule_select(p))
-        violations += count_violations(kept, p["skills"])
+        kept, _, dropped, _ = finalize(p, rule_select(p))
+        violations += count_violations(kept, p)
         used = sum(MIL[mid]["hours"] for mid in kept)
         assert used <= TIME_BUDGET_SHARE * total_hours(p) + 1e-6
     assert violations == 0

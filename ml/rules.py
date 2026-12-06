@@ -46,6 +46,8 @@ def normalize_profile(profile):
     p["skills"] = {s: int(p.get("skills", {}).get(s, 0)) for s in SKILLS}
     p["weekly_hours"] = max(1, float(p["weekly_hours"]))
     p["readiness"] = float(p.get("readiness", 0))
+    # Support for completed step IDs (to mark steps as done without changing skill levels)
+    p["completed_ids"] = list(p.get("completed_ids", []))
     return p
 
 
@@ -87,9 +89,17 @@ def featurize(p):
 
 
 # ---------------------------------------------------------------- rules
-def is_done(mid, skills):
+def is_done(mid, p):
+    """Check if a step is done: either skill level >= required, or in completed_ids."""
     m = MIL[mid]
-    return m["skill"] is not None and skills.get(m["skill"], 0) >= m["to_level"]
+    skills = p["skills"]
+    
+    # Skill steps: check skill level
+    if m["skill"] is not None:
+        return skills.get(m["skill"], 0) >= m["to_level"]
+    
+    # Placement steps: check if in completed_ids
+    return mid in p.get("completed_ids", [])
 
 
 def rule_select(p):
@@ -119,13 +129,15 @@ def rule_select(p):
         sel.add("higher_studies_prep")
 
     # Career steps carried over from the TypeScript journey templates
-    if ml >= 3:
+    # coding_contests inflation fix: only add if role needs DSA level >= 2
+    if ml >= 3 and req.get("dsa", 0) >= 2:
         sel.add("coding_contests")
     if ml >= 6 and p["skills"]["programming"] < 3:
         sel.add("proj_mini")
     if req.get("programming", 0) >= 2 and p["skills"]["programming"] >= 1:
         sel.add("git_basics")
-    if role in ("web_developer", "sde") and req.get("web_basics", 0) >= 2:
+    # web_js: added for web_developer roles or when sde needs web_basics >= 2
+    if role == "web_developer" or (role == "sde" and req.get("web_basics", 0) >= 2):
         sel.add("web_js")
     if ml <= 18 and req.get("projects", 0) >= 2:
         sel.add("proj_major")
@@ -148,18 +160,46 @@ def _closure(selected, skills):
     return out
 
 
-def _order(ids, p):
-    """Topological order: prerequisites first, easier stages first."""
+def _order(ids, p, scores=None):
+    """Topological order: prerequisites first, higher-priority steps first.
+    
+    Args:
+        ids: set of step IDs to order
+        p: normalized profile
+        scores: optional dict[mid, float] with model probabilities for priority
+    """
     ml = p["months_left"]
 
+    def priority(mid):
+        """Calculate step priority: higher = should come first."""
+        score = scores.get(mid, 1.0) if scores else 1.0
+        m = MIL[mid]
+        
+        # Gap factor: larger gap = higher priority
+        gap = 1
+        if m["skill"]:
+            req = required_levels(p["role"], p["goal"])[m["skill"]]
+            gap = max(1, req - p["skills"].get(m["skill"], 0))
+        
+        # Goal weight
+        goal_weight = 1.0
+        if ml <= 8 and m["skill"] is None:
+            # Placement-readiness steps
+            goal_weight = 1.25
+        if m["id"] == "higher_studies_prep" and p["goal"] != "higher_studies":
+            goal_weight = 0.5
+        
+        return score * gap * goal_weight / max(1, m["hours"])
+
     def key(mid):
+        priority_score = -priority(mid)  # Negative because heapq is min-heap
         stage = MIL[mid]["stage"]
-        if mid in ("resume_ats", "mock_interviews", "placement_applications"):
+        if mid in ("resume_ats", "mock_interview", "placement_applications"):
             if ml <= 6:
                 stage = 0
             elif ml <= 12:
                 stage = 2
-        return (stage, MIL_IDS.index(mid))
+        return (priority_score, stage, MIL_IDS.index(mid))
 
     indeg = {m: sum(1 for pre in MIL[m]["prereqs"] if pre in ids) for m in ids}
     heap = [(key(m), m) for m in ids if indeg[m] == 0]
@@ -176,31 +216,76 @@ def _order(ids, p):
     return result
 
 
-def finalize(p, selected):
-    """selected (from rules OR model) -> (kept_ordered, auto_added, dropped_for_time)"""
+def finalize(p, selected, scores=None):
+    """selected (from rules OR model) -> (kept_ordered, auto_added, dropped_for_time, note)
+    
+    Args:
+        p: normalized profile
+        selected: set of step IDs selected by rules/model
+        scores: optional dict[mid, float] with model probabilities for priority
+    """
     skills = p["skills"]
-    selected = {m for m in selected if m in MIL and not is_done(m, skills)}
-    full = _closure(selected, skills)
-    ordered = _order(full, p)
+    completed_ids = p.get("completed_ids", [])
+    selected = {m for m in selected if m in MIL and not is_done(m, p)}
+    full = _closure(selected, p)
+    ordered = _order(full, p, scores)
 
     budget = TIME_BUDGET_SHARE * total_hours(p)
     kept, used = [], 0.0
+    dropped = []
+    
+    # Reserve up to 20% of budget for placement steps when months_left <= 12
+    placement_budget = 0.2 * budget if p["months_left"] <= 12 else 0
+    placement_used = 0.0
+    
     for mid in ordered:
         m = MIL[mid]
-        prereqs_ok = all(is_done(pre, skills) or pre in kept for pre in m["prereqs"])
+        prereqs_ok = all(is_done(pre, p) or pre in kept for pre in m["prereqs"])
+        
         if prereqs_ok and used + m["hours"] <= budget:
-            kept.append(mid)
-            used += m["hours"]
+            # Check if this is a placement step (skill is None)
+            is_placement = m["skill"] is None
+            
+            # For placement steps, also check placement_budget
+            if is_placement:
+                if placement_used + m["hours"] <= placement_budget or placement_budget <= 0:
+                    kept.append(mid)
+                    used += m["hours"]
+                    placement_used += m["hours"]
+                else:
+                    dropped.append(mid)
+            else:
+                kept.append(mid)
+                used += m["hours"]
+        else:
+            dropped.append(mid)
+    
     dropped = [m for m in ordered if m not in kept]
-    return kept, full - selected, dropped
+    
+    # Generate feasibility note if needed
+    note = None
+    if p["months_left"] <= 12:
+        # Calculate hours needed to meet role requirements
+        req = required_levels(p["role"], p["goal"])
+        needed_hours = 0
+        for m in MILESTONES:
+            if m["skill"] and m["to_level"] <= req.get(m["skill"], 0):
+                if not is_done(m["id"], p) and m["id"] not in kept:
+                    needed_hours += m["hours"]
+        
+        if needed_hours > budget * 0.8 and needed_hours > 0:
+            role_label = ROLES[p["role"]]["label"]
+            note = f"Meeting the {role_label} requirements needs about {needed_hours} hours; you have about {int(budget)} available."
+    
+    return kept, full - selected, dropped, note
 
 
-def count_violations(ordered, skills):
+def count_violations(ordered, p):
     """How many steps appear before one of their prerequisites? (must be 0)"""
     bad = 0
     for i, mid in enumerate(ordered):
         for pre in MIL[mid]["prereqs"]:
-            if not is_done(pre, skills) and pre not in ordered[:i]:
+            if not is_done(pre, p) and pre not in ordered[:i]:
                 bad += 1
     return bad
 
@@ -210,33 +295,56 @@ def explain(mid, p, needed_for=None):
     m = MIL[mid]
     parts = []
     role_name = ROLES[p["role"]]["label"]
+    
     if needed_for:
         parts.append(f"This must come first because it unlocks \"{MIL[needed_for]['title']}\".")
     elif m["skill"]:
         req = required_levels(p["role"], p["goal"])[m["skill"]]
         cur = p["skills"][m["skill"]]
         label = SKILL_LABELS[m["skill"]]
-        parts.append(
-            f"Your {label} level is {LEVELS[cur]} and {role_name} needs {LEVELS[req]}; "
-            f"this step takes you to {LEVELS[m['to_level']]}."
-        )
-    elif mid in ("mock_interviews", "placement_applications"):
-        parts.append(f"You have about {p['months_left']} months left and readiness {p['readiness']:.0f}/100.")
-    elif mid in ("resume_ats", "internship", "portfolio_polish"):
-        parts.append(f"You have about {p['months_left']} months to graduation.")
-    elif mid == "higher_studies_prep":
-        parts.append("Your goal is higher studies.")
-    elif mid in ("academic_plan", "habits_basics", "cert_intro", "testing_basics", "web_security"):
-        parts.append(f"This step keeps your {role_name} plan balanced while you still have time.")
-    parts.append(m["why"])
+        to_level = m["to_level"]
+        
+        # Fix: if to_level > role required, use neutral sentence
+        if to_level > req:
+            parts.append(
+                f"Your {label} level is {LEVELS[cur]}; this step supports your plan "
+                f"beyond what {role_name} requires."
+            )
+        else:
+            parts.append(
+                f"Your {label} level is {LEVELS[cur]} and {role_name} needs {LEVELS[req]}; "
+                f"this step takes you to {LEVELS[to_level]}."
+            )
+    elif m["skill"] is None:  # Placement steps
+        if mid == "resume_ats":
+            parts.append(f"You have about {p['months_left']} months left before placement season. Your resume decides if you even get a first call.")
+        elif mid == "linkedin_github":
+            parts.append(f"You have about {p['months_left']} months left to prepare your online presence. Recruiters check these before interviews.")
+        elif mid == "mock_interview":
+            parts.append(f"You have about {p['months_left']} months left and readiness {p['readiness']:.0f}/100. Practice under real conditions before the real thing.")
+        elif mid == "company_research":
+            parts.append(f"You have about {p['months_left']} months left. Know where you're applying and why you want to join.")
+        elif mid == "coding_contests":
+            parts.append(f"Contest performance demonstrates problem-solving skills.")
+        elif mid == "internship_search":
+            parts.append(f"You have about {p['months_left']} months left to secure an internship, which is the strongest route to full-time offers.")
+        elif mid == "higher_studies_prep":
+            parts.append("Your goal is higher studies, so exam preparation starts early.")
+        elif mid == "placement_applications":
+            parts.append(f"Placement season is the time to apply widely.")
+        else:
+            parts.append(m["why"])
+    else:
+        parts.append(m["why"])
+    
     weeks = math.ceil(m["hours"] / max(1.0, p["weekly_hours"]))
     unit = "week" if weeks == 1 else "weeks"
     parts.append(f"About {m['hours']} hours, roughly {weeks} {unit} at {p['weekly_hours']:.0f} h/week.")
     return " ".join(parts)
 
 
-def build_steps(p, selected, source):
-    kept, added, dropped = finalize(p, selected)
+def build_steps(p, selected, source, scores=None):
+    kept, added, dropped, note = finalize(p, selected, scores)
     steps = []
     for i, mid in enumerate(kept, 1):
         needed_for = None
@@ -253,7 +361,7 @@ def build_steps(p, selected, source):
         "total_hours": sum(s["hours"] for s in steps),
         "hours_available": round(TIME_BUDGET_SHARE * total_hours(p)),
         "skipped_for_lack_of_time": [MIL[m]["title"] for m in dropped],
-        "note": None,
+        "note": note,
     }
 
 

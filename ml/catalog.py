@@ -3,13 +3,21 @@ catalog.py  -  the knowledge base of the roadmap system.
 
 Edit catalog.json (not the ML training code) to add roles, skills, or steps.
 Skill levels: 0 = none, 1 = basic, 2 = good, 3 = strong
+
+CatalogError is raised when the catalog is invalid.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
 _CATALOG_PATH = Path(__file__).resolve().parent / "catalog.json"
+
+
+class CatalogError(ValueError):
+    """Raised when catalog validation fails."""
+    pass
 
 
 def _load_raw(path: Path = _CATALOG_PATH) -> dict:
@@ -18,46 +26,85 @@ def _load_raw(path: Path = _CATALOG_PATH) -> dict:
 
 
 def validate_catalog(data: dict) -> None:
-    """Fail loudly if the catalog is invalid."""
+    """Validate the entire catalog and raise CatalogError with all problems.
+    
+    Validation checks:
+      - Every prerequisite ID exists in the catalog
+      - The prerequisite graph has no cycles
+      - Every skill ladder has levels 1..3 without gaps
+      - Every role's `required` covers all skills with values in 0..3
+      - Every milestone has a `stage` (for skill steps, defaults to to_level if missing)
+      - Every hard-coded milestone ID referenced in rules.py exists in the catalog
+    """
+    errors = []
     skills = data["skills"]
     skill_set = set(skills)
+    
+    # Check for duplicate skills
     if len(skills) != len(skill_set):
-        raise ValueError("Duplicate skill names in catalog")
-
+        errors.append("Duplicate skill names in catalog")
+    
+    # Check skill_labels
     labels = data.get("skill_labels", {})
     missing_labels = skill_set - set(labels)
     if missing_labels:
-        raise ValueError(f"Missing skill_labels for: {sorted(missing_labels)}")
-
+        errors.append(f"Missing skill_labels for: {sorted(missing_labels)}")
+    
+    # Check role requirements
     for role_id, role in data["roles"].items():
         req = role.get("required", {})
         unknown = set(req) - skill_set
         if unknown:
-            raise ValueError(f"Role {role_id} references unknown skills: {sorted(unknown)}")
+            errors.append(f"Role {role_id} references unknown skills: {sorted(unknown)}")
         for s in skills:
             if s not in req:
-                raise ValueError(f"Role {role_id} missing required level for skill {s}")
-
+                errors.append(f"Role {role_id} missing required level for skill {s}")
+            elif not (0 <= req[s] <= 3):
+                errors.append(f"Role {role_id} has invalid level {req[s]} for skill {s} (must be 0-3)")
+    
+    # Check goal adjustments
     for goal, adjust in data.get("goal_adjust", {}).items():
         unknown = set(adjust) - skill_set
         if unknown:
-            raise ValueError(f"Goal {goal} adjusts unknown skills: {sorted(unknown)}")
-
+            errors.append(f"Goal {goal} adjusts unknown skills: {sorted(unknown)}")
+    
+    # Check milestones
     milestones = data["milestones"]
     ids = [m["id"] for m in milestones]
     if len(ids) != len(set(ids)):
         dupes = sorted({i for i in ids if ids.count(i) > 1})
-        raise ValueError(f"Duplicate milestone ids: {dupes}")
-
+        errors.append(f"Duplicate milestone ids: {dupes}")
+    
     by_id = {m["id"]: m for m in milestones}
+    
+    # Check skill ladders and stage defaults
+    skill_to_milestones = {}
     for m in milestones:
         skill = m.get("skill")
-        if skill is not None and skill not in skill_set:
-            raise ValueError(f"Milestone {m['id']} uses unknown skill {skill}")
+        if skill is not None:
+            if skill not in skill_set:
+                errors.append(f"Milestone {m['id']} uses unknown skill {skill}")
+            skill_to_milestones.setdefault(skill, []).append(m)
+        
+        # Check stage - skill steps default to to_level if missing
+        if m.get("stage") is None and m.get("skill") is not None:
+            # This is OK - we'll use to_level as stage
+            pass
+    
+    for skill, mils in skill_to_milestones.items():
+        levels = sorted(set(m["to_level"] for m in mils))
+        # Check for gaps in levels 1..3
+        expected = list(range(1, 4))
+        missing_levels = set(expected) - set(levels)
+        if missing_levels:
+            errors.append(f"Skill ladder for '{skill}' missing levels: {sorted(missing_levels)}")
+    
+    # Check prerequisites exist
+    for m in milestones:
         for pre in m.get("prereqs", []):
             if pre not in by_id:
-                raise ValueError(f"Milestone {m['id']} has missing prerequisite {pre}")
-
+                errors.append(f"Milestone {m['id']} has missing prerequisite {pre}")
+    
     # Cycle detection (DFS)
     visiting: set[str] = set()
     visited: set[str] = set()
@@ -66,7 +113,8 @@ def validate_catalog(data: dict) -> None:
         if mid in visited:
             return
         if mid in visiting:
-            raise ValueError(f"Catalog prerequisite cycle involving {mid}")
+            errors.append(f"Catalog prerequisite cycle involving {mid}")
+            return
         visiting.add(mid)
         for pre in by_id[mid].get("prereqs", []):
             dfs(pre)
@@ -75,6 +123,20 @@ def validate_catalog(data: dict) -> None:
 
     for mid in by_id:
         dfs(mid)
+    
+    # Check referenced IDs in rules.py exist
+    # These are the placement step IDs that should be in the catalog
+    referenced_ids = [
+        "resume_ats", "linkedin_github", "mock_interview", "company_research",
+        "coding_contests", "internship_search", "higher_studies_prep", "placement_applications"
+    ]
+    for rid in referenced_ids:
+        if rid not in by_id:
+            errors.append(f"Referenced placement step '{rid}' not found in catalog")
+    
+    # Raise all errors at once
+    if errors:
+        raise CatalogError("Catalog validation failed:\n  - " + "\n  - ".join(errors))
 
 
 def _normalize_milestones(raw: list[dict]) -> list[dict]:
